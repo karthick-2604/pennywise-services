@@ -1,0 +1,23 @@
+spring:
+ application:
+  name: personalfinance-services
+
+ datasource:
+  url: jdbc:mysql://localhost:3306/personal_finance
+  username: root
+  password: ${DB_PASSWORD}
+
+ flyway:
+  validate-migration-naming: true
+
+ jpa:
+  hibernate:
+   ddl-auto: validate
+  show-sql: true
+  properties:
+   hibernate:
+    "[format_sql]": true
+  open-in-view: false
+
+server:
+ port: 8080

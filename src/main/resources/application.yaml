@@ -29,7 +29,3 @@ app:
   issuer: penny-wise
   secret: ${JWT_SECRET}
   expiration: 900000
-
-logging:
- level:
-  org.springframework.security: DEBUG

@@ -19,20 +19,30 @@ import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtValidators;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
+import org.springframework.validation.annotation.Validated;
 
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
 import com.personalfinance.services.jwt.repository.RevokedTokenRepository;
 
+import jakarta.annotation.PostConstruct;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 import lombok.Getter;
 import lombok.Setter;
 
 @Configuration
 @ConfigurationProperties(prefix = "app.jwt")
+@Validated
 @Getter
 @Setter
 public class JwtConfig {
+	@NotBlank
 	private String issuer;
+	
+	@NotBlank
 	private String secret;
+	
+	@Positive
 	private long expiration;
 	
 	@Bean
@@ -83,5 +93,24 @@ public class JwtConfig {
 	
 	public byte[] getSecretBytes() {
 		return Base64.getDecoder().decode(secret);
+	}
+	
+	@PostConstruct
+	public void validateJwtConfiguration() {
+	    byte[] keyBytes;
+
+	    try {
+	        keyBytes = Base64.getDecoder().decode(secret);
+	    } catch (IllegalArgumentException e) {
+	        throw new IllegalStateException(
+	            "JWT secret must be a valid Base64 value"
+	        );
+	    }
+
+	    if (keyBytes.length < 32) {
+	        throw new IllegalStateException(
+	            "JWT secret must contain at least 32 bytes"
+	        );
+	    }
 	}
 }

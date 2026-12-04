@@ -49,13 +49,9 @@ public class AuthService {
 			throw new ApplicationException(ErrorCode.ACCOUNT_ALREADY_EXISTS);
 		}
 		
-		if(userRepository.existsByEmail(request.getEmail())) {
-			throw new ApplicationException(ErrorCode.EMAIL_ALREADY_EXISTS);
-		}
-		
 		AppUserEntity entity = new AppUserEntity();
 		entity.setFullName(request.getFullName());
-		entity.setEmail(request.getEmail());
+		entity.setEmail(request.getEmail().toLowerCase().trim());
 		entity.setPasswordHash(passwordEncoder.encode(request.getPassword()));
 		entity.setEnabled(true);
 		

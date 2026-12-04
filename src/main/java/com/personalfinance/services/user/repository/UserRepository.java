@@ -8,6 +8,4 @@ import com.personalfinance.services.user.entity.AppUserEntity;
 
 public interface UserRepository extends JpaRepository<AppUserEntity, Long> {
 	Optional<AppUserEntity> findByEmail(String email);
-	
-	boolean existsByEmail(String email);
 }

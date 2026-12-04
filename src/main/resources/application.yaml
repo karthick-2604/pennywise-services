@@ -23,3 +23,13 @@ server:
  port: 8080
  servlet:
   context-path: /penny-wise
+
+app:
+ jwt:
+  issuer: penny-wise
+  secret: ${JWT_SECRET}
+  expiration: 900000
+
+logging:
+ level:
+  org.springframework.security: DEBUG

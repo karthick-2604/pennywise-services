@@ -3,7 +3,7 @@ spring:
   name: pennywise-services
 
  datasource:
-  url: jdbc:mysql://localhost:3306/personal_finance
+  url: jdbc:mysql://localhost:3306/pennywise
   username: root
   password: ${DB_PASSWORD}
 

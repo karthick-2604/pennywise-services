@@ -1,6 +1,6 @@
 spring:
  application:
-  name: personalfinance-services
+  name: pennywise-services
 
  datasource:
   url: jdbc:mysql://localhost:3306/personal_finance

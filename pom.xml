@@ -9,8 +9,8 @@
 		<version>4.2.0</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.personalfinance</groupId>
-	<artifactId>personalfinance-services</artifactId>
+	<groupId>com.pennywise</groupId>
+	<artifactId>pennywise-services</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name />
 	<description />
